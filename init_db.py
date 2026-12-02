@@ -17,6 +17,9 @@ CREATE TABLE albums (
 );
 """
 , commit=True)
+
+# TODO: add timestamp
+
     db.execute(
 """
 CREATE TABLE feedback (

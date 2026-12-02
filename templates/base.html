@@ -15,6 +15,7 @@
     <link rel="icon" href="/static/scradio.png">
     {% if new_year %}
     <style>
+    /* FIXME: move to separate stylesheet */
     /* New year style */
     /* This style is loaded only in the new year season */
     .header {
@@ -153,7 +154,7 @@
       }
     }
     </style>
-
+<!-- TODO: clean slop -->
 <script>
 function createSnowflakes() {
   const contentElement = document.querySelector('.content');

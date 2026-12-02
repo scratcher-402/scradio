@@ -43,7 +43,8 @@ class Song:
     rating: int
     likes: int
     dislikes: int
-    
+
+# NOTE: sql queries could be more beautiful
 def get_song(id, ip=None):
     if ip:
         raw_songs = db.execute("SELECT s.id, s.title, s.artist, s.album, s.artist_solo, s.lyrics, s.album_id, s.playlist, s.duration, %s || a.cover_filename AS cover_url, (SELECT rating FROM likes where ip = %s and song_id = s.id ), song_likes(s.id, 1), song_likes(s.id, -1) FROM songs s, albums a WHERE s.loaded AND s.allowed AND s.album_id = a.id AND s.id = %s;", (f"{WEB_BASE_URL}static/media/Covers/", ip, id))
@@ -76,7 +77,7 @@ def get_likes(ip, *song_ids):
     
     return output
 
-
+# TODO: separate file
 # API
 
 api = Blueprint('api', __name__)
@@ -113,6 +114,7 @@ def api_song_dislike(id):
 metadata = {"prev_songs": [], "now_playing": {}, "next_songs": [], "received": None}
 metadata_updated = False
 
+# TODO: fix this kal
 @api.route("/api/metadata", methods=["GET", "POST"])
 def api_metadata():
     global metadata
@@ -231,6 +233,8 @@ def info_page():
 
 # Обработчики форм
 
+# TODO: add date to feedback
+# TODO: add notification
 @app.route("/forms/feedback", methods=["POST"])
 @limiter.limit("1 per 10 seconds")
 def feedback_form():

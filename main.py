@@ -11,6 +11,7 @@ import threading
 from db import *
 from version import *
 
+# TODO: common song class for streamer and webapp?
 @dataclass
 class Song:
 	id: int
@@ -41,7 +42,7 @@ class Song:
 		return os.path.join(MEDIA_PATH, "Music", self.playlist, self.filename)
 
 	
-
+# TODO: add usual playlist and common Playlist class
 class SmartPlaylist:
 	pl_prev = []
 	now_playing = None
@@ -140,6 +141,8 @@ def update_metadata(pl):
 
 
 cmd = ("bash", os.path.join(PROG_PATH, "ffmpeg.sh"), VERSION_STRING, f"{ICECAST_SOURCE_USER}:{ICECAST_SOURCE_PASSWORD}@{ICECAST_HTTP_HOST}:{ICECAST_HTTP_PORT}")
+
+# TODO: ask chatgpt how to do logging in python
 
 if __name__ == "__main__":
 	try:
